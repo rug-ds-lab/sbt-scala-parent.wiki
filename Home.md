@@ -20,4 +20,5 @@ Add the following code to your <your-project>/project/plugins.sbt:
 # Using giter8 template
 To be added
 
-[Installation instructions](install-run)
+# Generate and run individual services
+[Running individual services](install-run)
