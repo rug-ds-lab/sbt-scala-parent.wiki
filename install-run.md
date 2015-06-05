@@ -10,6 +10,9 @@ Each project may contain at most one executable service, that is one project -> 
 
 For standalone java/scala applications you do not need to specify anything else, your project is ready for deployment. However, if you need open ports in your running application, you need to explicitly define them:
 
+    import com.typesafe.sbt.packager.Keys._
+    import com.typesafe.sbt.packager.docker.DockerPlugin.autoImport.Docker
+
     dockerExposedPorts := Seq(80, 8080)
 
 ## Useful sbt commands to check if everything works as expected
