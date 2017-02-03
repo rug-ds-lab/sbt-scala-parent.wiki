@@ -68,6 +68,69 @@ Sometimes you just want to package your project in a zip archive, distribute it 
 
 In <project-name>\target\universal directory you will find zip file containing both bin (executable scrips) and lib (dependencies) directories. To run your project unzip the archive and run the executable script from the bin directory for the target OS.
 
+### Docker based development environment
+
+The sbt-scala-parent comes with built in support for managing your development environment using Docker. Every project can define a dependency on a (or multiple) docker image. The dependency are defined using a directory structure as follows
+
+    <project name>/src/main/resources/docker-dependencies/<docker hub name>/<docker hub repository>
+
+Inside this directory there should be a file named env.conf which looks like: 
+
+    environment {
+      version = "1.2.3"
+      options = "-e MY_CUSTOM_ENV_VAR"
+    }
+
+Where options is an optional value. An example of depending on an official Docker image for Cassandra
+
+    my-cassandra-using-project/src/main/resources/docker-dependencies/library/cassandra
+
+    environment {
+      version = "3.0.10"
+    }
+
+Where library indicates that it is an official Docker Hub image. It can also be a custom image, for example
+
+    my-cassandra-using-project/src/main/resources/docker-dependencies/rugdsdev/cassandra
+
+    environment {
+      version = "3.0.10"
+      options = "-e CASSANDRA_JMX_PASSWORD=supers3cr3t"
+    }
+
+Inside the 'my-cassandra-using-project/src/main/resources/docker-dependencies/rugdsdev/cassandra' directory you can place your own Dockerfile + additional files that your custom image might need. The image can be built using
+
+    sbt envDockerBuild
+
+To automatically create, start, stop and/or destroy your development environment; use the following commands. To create:
+
+    sbt envCreateDev
+
+To start:
+
+    sbt envStartDev
+
+To stop:
+
+    sbt envStopDev
+
+To remove:
+
+    sbt envRemoveDev
+
+The following state machine is associated with the commands:
+
+        +---------------------------------------------+
+        |               +-------------+               |
+        |               |             |               |
+    +---+----+     +----+---+     +---v----+     +----v---+
+    | Create +-----> Start  +----->  Stop  +-----> Remove |
+    +---^----+     +----^---+     +---+----+     +----+---+
+        |               |             |               |
+        |               +-------------+               |
+        +---------------------------------------------+
+
+ 
 ## Dependencies
 Available since scala parent module version 0.1.0 (add dependency to your plugins.sbt file):
 
